@@ -1,0 +1,11 @@
+node_modules/
+vendor/
+.env
+.env.*
+!.env.example
+dist/
+*.log
+*.bak
+backup-react-*/
+backend/public/storage
+backend/database/*.sqlite

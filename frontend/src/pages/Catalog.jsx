@@ -2,9 +2,16 @@ import { useState } from 'react';
 import { useShop, money } from '../context/ShopContext';
 import ItemForm from '../components/ItemForm';
 
+// Redux imports
+import { useDispatch } from 'react-redux';
+import { addToCart } from '../redux/cartSlice';
+
 export default function Catalog({ type }) {
 
   const shop = useShop();
+
+  // Redux dispatch
+  const dispatch = useDispatch();
 
   const [editing, setEditing] = useState(null);
   const [search, setSearch] = useState('');
@@ -107,6 +114,17 @@ export default function Catalog({ type }) {
               >
                 {deleting === r.id ? 'Deleting...' : 'Delete'}
               </button>
+
+              {/* Redux Add to Cart */}
+              {isProduct && (
+                <button
+                  className="primary"
+                  disabled={Number(r.stock) <= 0 || deleting !== null}
+                  onClick={() => dispatch(addToCart(r))}
+                >
+                  Add to Cart
+                </button>
+              )}
 
             </div>
 
